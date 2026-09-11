@@ -1,4 +1,7 @@
 # Active-Directory-Lab
+Simulated multi-stage Active Directory attacks using Atomic Red Team 
+
+Engineered custom Splunk SPL correlation rules targeting multi-stage kill chains (Event IDs 4688, 4104, 4769, 4720) to automatically isolate Kerberoasting actors, encoded PowerShell commands, and backdoor persistence accounts.
 
 <img width="1920" height="922" alt="Image" src="https://github.com/user-attachments/assets/e1f05114-d50e-4124-af8f-1696f9839fa2" />
 
