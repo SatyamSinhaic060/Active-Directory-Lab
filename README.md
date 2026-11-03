@@ -13,3 +13,4 @@ Engineered custom Splunk SPL correlation rules targeting multi-stage kill chains
 <img width="1908" height="782" alt="Image" src="https://github.com/user-attachments/assets/f7ba6d7d-c2aa-40d7-9bed-8f9f6632182b" />
 <img width="1911" height="792" alt="Image" src="https://github.com/user-attachments/assets/d9a05392-d072-47d1-a450-d43006567c7b" />
 <img width="1917" height="977" alt="Image" src="https://github.com/user-attachments/assets/68fcae41-c91e-407e-aeaa-307c01e43464" />
+<img width="1920" height="922" alt="Image" src="https://github.com/user-attachments/assets/54ee387d-f5f6-4ed9-9fa7-b319da44d820" />
