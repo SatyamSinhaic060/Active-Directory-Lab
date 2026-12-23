@@ -11,3 +11,32 @@
        attack_end=strftime(attack_end, "%Y-%m-%d %H:%M:%S")
 | where total_stages_detected >= 3
 | table ComputerName, total_stages_detected, stages_executed, kerberoast_requester, created_backdoor_accounts, executed_processes, attack_start, attack_end
+
+
+
+
+
+
+index=mydfir-ad (EventCode=4688 OR EventCode=4104 OR EventCode=4769 OR EventCode=4720) 
+| eval AttackStage=case(
+    EventCode==4688, "Stage 1: Process Creation / Recon",
+    EventCode==4104, "Stage 2: Encoded PowerShell Exec",
+    EventCode==4769, "Stage 3: Kerberoasting Request",
+    EventCode==4720, "Stage 4: User Account Persistence"
+)
+| eval Backdoor_Account_Created=if(EventCode==4720, coalesce(SAM_Account_Name, TargetUserName), null())
+| eval Kerberoast_Actor=if(EventCode==4769, coalesce(Account_Name, Security_ID), null())
+| eval Executed_Command=if(EventCode==4688, New_Process_Name, null())
+
+| stats 
+    dc(EventCode) as total_stages_detected 
+    values(AttackStage) as stages_executed 
+    values(Kerberoast_Actor) as kerberoast_requestor
+    values(Backdoor_Account_Created) as created_backdoor_accounts
+    values(Executed_Command) as executed_processes
+    min(_time) as attack_start 
+    max(_time) as attack_end 
+    by ComputerName
+| eval attack_start=strftime(attack_start, "%Y-%m-%d %H:%M:%S"), attack_end=strftime(attack_end, "%Y-%m-%d %H:%M:%S")
+| where total_stages_detected >= 3
+| table ComputerName, total_stages_detected, stages_executed, kerberoast_requestor, created_backdoor_accounts,executed_processes, attack_start, attack_end
