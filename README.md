@@ -2,7 +2,7 @@
 
 An isolated Active Directory lab simulating multi-stage attacks with Atomic Red Team (via LimaCharlie), detecting and correlating activity in Splunk, and analyzing identity/privilege relationships in BloodHound Community Edition.
 
-> **Sanitization & Scope Note:** All captures come from an isolated VirtualBox `Hacking_Lab` environment. Only **WindowsADDC** (`MYDFIR.LOCAL`) and **WindowsTarget!** are domain-joined; `KaliNew`, Linux/Metasploitable, and web-app VMs remain outside the domain. Separate ADCS/pathfinding captures referencing `PHANTOM.CORP` are included strictly as reference examples and are not part of the `MYDFIR.LOCAL` incident timeline. Crop or blur any personal browser tabs, emails, or credentials before publishing[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].
+> **Sanitization & Scope Note:** All captures come from an isolated VirtualBox `Hacking_Lab` environment. Only **WindowsADDC** (`MYDFIR.LOCAL`) and **WindowsTarget!** are domain-joined. Separate ADCS/pathfinding captures referencing `PHANTOM.CORP` are included strictly as reference examples and are not part of the `MYDFIR.LOCAL` incident timeline. Crop or blur any personal browser tabs, emails, or credentials before publishing.
 
 ---
 
@@ -60,6 +60,8 @@ An isolated Active Directory lab simulating multi-stage attacks with Atomic Red 
 │       └── D&R1 rule.jpg
 └── remediation/
     └── hardening-checklist.md
+
+    
 
 <img width="1920" height="922" alt="Image" src="https://github.com/user-attachments/assets/e1f05114-d50e-4124-af8f-1696f9839fa2" />
 
