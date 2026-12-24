@@ -1,0 +1,22 @@
+## 🛡️ Remediation & Automated Response
+
+Upon detecting a high-confidence multi-stage attack (3+ correlated stages within 1 hour), **Splunk** triggers a webhook to **n8n**, which executes an automated SOAR containment playbook alongside recommended long-term hardening measures.
+
+### 1. Automated Containment (n8n + LDAP)
+* **Machine Account Filtering:** Strips out computer accounts ending in `$` and validates the target against a protected-account whitelist (`Administrator`, `krbtgt`, `Domain Admins`) to prevent accidental lockouts.
+* **Account Disablement:** Disables the compromised user account in Active Directory via LDAP by updating `userAccountControl` to `514` (`NORMAL_ACCOUNT` + `ACCOUNTDISABLE`).
+* **Kerberos TGT Invalidation & Password Reset:** Sets `pwdLastSet` to `0` via LDAP to force a password reset at next logon and immediately invalidate active Kerberos tickets.
+* **Persistence Removal:** Deletes unauthorized backdoor accounts created during Stage 4 (`Event ID 4720`).
+* **Incident Notification:** Sends a summary alert containing the compromised host, attacker account, executed processes, and containment status to the SOC channel.
+
+### 2. Eradication & Recovery
+* **Terminate Active Sessions:** Kill any lingering RDP, WinRM, or PowerShell processes tied to the compromised user account.
+* **Endpoint Isolation:** Isolate the affected host via **LimaCharlie EDR** (reachable via Cloudflare Tunnel) if active C2 communication or lateral movement is suspected.
+* **Credential Rotation:** Reset passwords for any targeted Service Principal Name (SPN) accounts involved in the Kerberoasting request (`Event ID 4769`).
+* **Forensic Collection:** Preserve `Security.evtx`, PowerShell Script Block logs (`Event ID 4104`), and `ConsoleHost_history.txt` before restoring the machine.
+
+### 3. Long-Term Hardening (Prevention)
+* **Enforce AES Encryption for Kerberos:** Disable legacy RC4 (`0x17`) in favor of AES-128/256 (`0x11`/`0x12`) and use strong, long passwords (25+ characters) or Group Managed Service Accounts (gMSA) for SPNs to defeat offline cracking.
+* **Enable Full Process & Script Auditing:** Keep *Include command line in process creation events* (`Event ID 4688`) and PowerShell Script Block Logging (`Event ID 4104`) enabled via Group Policy.
+* **Least Privilege:** Restrict user creation rights (`Event ID 4720`) strictly to authorized IT/IAM administrators.
+* **Multi-Stage Correlation:** Rely on correlated SIEM rules rather than standalone raw Event IDs (`4688`, `4104`, `4769`) to minimize alert fatigue and false positives.
