@@ -39,12 +39,13 @@ An isolated Active Directory lab simulating multi-stage attacks with Atomic Red 
 │   └── screenshots/
 │       └── vm.png
 ├── attacks/
-│   ├── execution-log.md
+│   ├── limacharli_extension.png
 │   └── screenshots/
-│       ├── limacharli_extension.png
-│       └── attack_id.png
+|
 ├── bloodhound/
-│   ├── attack-paths.md
+│   ├── attack-paths/
+|   |   ├──admin_path.png
+|   |   └──admin_to_main.png
 │   ├── queries.cypher
 │   └── screenshots/
 │       ├── bloodhound1.png
