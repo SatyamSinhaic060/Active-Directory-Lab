@@ -57,6 +57,7 @@ An isolated Active Directory lab simulating multi-stage attacks with Atomic Red 
 │   │   └── multistage_ad_attack.spl
 │   └── screenshots/
 │       ├── alerts.jpg
-│       └── D&R1 rule.jpg
+│       ├── D&R1 rule.jpg
+|       └── D&R rule.jpg  
 └── remediation/
-    └── hardening-checklist.md
+    └── Actions
